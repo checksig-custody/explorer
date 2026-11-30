@@ -1,6 +1,6 @@
 # Prerequisites
 
-1. Node and Yarn - Acquired using Node Version Manager (https://github.com/nvm-sh/nvm)
+1. Node (22.13 or newer, as set in `engines`) and Yarn - Acquired using Node Version Manager (https://github.com/nvm-sh/nvm)
 
 # Quick Install for Prerequisites
 

@@ -1,0 +1,139 @@
+---
+version: 2
+
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # 2-day quarantine on new releases, as in the backend repository. No
+    # override for majors. Dependabot does not manage the "resolutions" pins in
+    # package.json (protobufjs, axios, braces, @intlify/shared): move them by
+    # hand when an advisory covers them.
+    cooldown:
+      default-days: 2
+    # Dependabot does not always assign a package to the first group that
+    # matches, so minor-and-patch and major repeat the patterns of the specific
+    # groups in exclude-patterns (YAML anchors are not reliable here). Keep the
+    # three pattern lists in sync when adding a package to a specific group.
+    # The two specific groups take every update type on purpose, majors
+    # included: their packages depend on each other and must move in the same
+    # pull request.
+    groups:
+      # The build tool and the plugins that declare a peer range on it.
+      vite-toolchain:
+        applies-to: version-updates
+        patterns:
+          - "vite"
+          - "vite-plugin-*"
+          - "@vitejs/*"
+          - "unplugin-*"
+          - "@intlify/unplugin-vue-i18n"
+      # The Cosmos client libraries, which pull each other in.
+      cosmos:
+        applies-to: version-updates
+        patterns:
+          - "@cosmjs/*"
+          - "osmojs"
+          - "@osmonauts/*"
+          - "@chain-registry/*"
+      minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+        exclude-patterns:
+          - "vite"
+          - "vite-plugin-*"
+          - "@vitejs/*"
+          - "unplugin-*"
+          - "@intlify/unplugin-vue-i18n"
+          - "@cosmjs/*"
+          - "osmojs"
+          - "@osmonauts/*"
+          - "@chain-registry/*"
+      major:
+        applies-to: version-updates
+        update-types:
+          - "major"
+        exclude-patterns:
+          - "vite"
+          - "vite-plugin-*"
+          - "@vitejs/*"
+          - "unplugin-*"
+          - "@intlify/unplugin-vue-i18n"
+          - "@cosmjs/*"
+          - "osmojs"
+          - "@osmonauts/*"
+          - "@chain-registry/*"
+      # All security updates in one pull request, except the two whose bump is
+      # known to need work: they stay separate so they cannot block the rest.
+      # The vue-i18n bump fails the build until @intlify/shared, pinned in the
+      # resolutions, moves with it. Remove both exclusions with #70. The ignore
+      # entries below do not apply to security updates, so a vite security pull
+      # request can be a major: build it and run the app before merging.
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "vite"
+          - "vue-i18n"
+    # Each entry stops version updates only: security updates still go through.
+    # Every entry names the task that removes it: #70.
+    ignore:
+      # The build plugins declare a peer range that stops at vite 4, and the
+      # layouts plugin stops at vite 5 even in its latest release. The security
+      # update that moved vite to 6 builds but was not exercised in the running
+      # app.
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vitejs/plugin-vue"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vitejs/plugin-vue-jsx"
+        update-types: ["version-update:semver-major"]
+      # The next major needs the i18n companion packages and the pinned
+      # @intlify/shared to move together, and may change how locales load. The
+      # plugin is still 0.x, where a minor bump is a breaking one, so its
+      # minors are parked too.
+      - dependency-name: "vue-i18n"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@intlify/unplugin-vue-i18n"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+      # TypeScript is pinned to 4.9. The type-checker's later majors require
+      # TypeScript 5 or newer.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vue-tsc"
+        update-types: ["version-update:semver-major"]
+      # The next major of the CSS framework changes how it is configured, and
+      # the next major of the theme library depends on it.
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "daisyui"
+        update-types: ["version-update:semver-major"]
+      # The types must follow the Node version of the production deploy
+      # workflow (22), not the latest release. They are still on 18: move them
+      # to 22 by hand under #70.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 2
+    # Minor and patch only: the production deploy workflow holds AWS
+    # credentials, so a major bump of an action is reviewed on its own and
+    # arrives as a separate pull request.
+    groups:
+      actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"

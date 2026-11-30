@@ -94,8 +94,10 @@
     "protobufjs": "^7.6.3",
     "@protobufjs/utf8": "^1.1.1",
     "axios": "^1.20.0",
-    "@intlify/shared": "^11.4.24",
     "braces": "^3.0.3"
+  },
+  "engines": {
+    "node": ">=22.13"
   },
   "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610"
 }

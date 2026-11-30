@@ -2416,7 +2416,7 @@
     "@intlify/shared" "11.4.24"
     source-map-js "^1.2.2"
 
-"@intlify/shared@11.4.24", "@intlify/shared@^11.4.24", "@intlify/shared@~11.4.15":
+"@intlify/shared@11.4.24", "@intlify/shared@~11.4.15":
   version "11.4.24"
   resolved "https://registry.yarnpkg.com/@intlify/shared/-/shared-11.4.24.tgz#bef310eb86dd7d900d264cf8666a554589b165a8"
   integrity sha512-EHpLWIRIp6OkrvXSGlvSnNmtiTQofV5pPqc0eyvA1YrbOLMSzTnVnZUoDexT8DPGOxsaAXq28oxB4jkqgh+2xQ==

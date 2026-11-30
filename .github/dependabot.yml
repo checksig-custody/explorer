@@ -8,8 +8,8 @@ updates:
       interval: "weekly"
     # 2-day quarantine on new releases, as in the backend repository. No
     # override for majors. Dependabot does not manage the "resolutions" pins in
-    # package.json (protobufjs, axios, braces, @intlify/shared): move them by
-    # hand when an advisory covers them.
+    # package.json (protobufjs, axios, braces): move them by hand when an
+    # advisory covers them.
     cooldown:
       default-days: 2
     # Dependabot does not always assign a package to the first group that

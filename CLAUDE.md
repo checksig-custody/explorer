@@ -8,7 +8,7 @@ Fork of [ping.pub explorer](https://github.com/ping-pub/explorer) — a "light" 
 
 ## Commands
 
-Package manager is **yarn** (pinned via `packageManager`). Node engine checks are typically bypassed (see `installation.md`).
+Package manager is **yarn** (pinned via `packageManager`). `engines` requires Node 22.13 or newer (vue-i18n 11 and its Vite plugin); the production deploy uses Node 22. Engine checks are typically bypassed with `--ignore-engines` (see `installation.md`).
 
 ```sh
 yarn --ignore-engines        # install

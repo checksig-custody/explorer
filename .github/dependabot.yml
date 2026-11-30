@@ -66,42 +66,28 @@ updates:
           - "osmojs"
           - "@osmonauts/*"
           - "@chain-registry/*"
-      # All security updates in one pull request, except the two whose bump is
-      # known to need work: they stay separate so they cannot block the rest.
-      # The vue-i18n bump fails the build until @intlify/shared, pinned in the
-      # resolutions, moves with it. Remove both exclusions with #70. The ignore
+      # All security updates in one pull request, except vite. The ignore
       # entries below do not apply to security updates, so a vite security pull
-      # request can be a major: build it and run the app before merging.
+      # request can be a major: it stays separate so it cannot block the rest,
+      # and it must be built and run in the app before merging.
       security:
         applies-to: security-updates
         patterns:
           - "*"
         exclude-patterns:
           - "vite"
-          - "vue-i18n"
     # Each entry stops version updates only: security updates still go through.
     # Every entry names the task that removes it: #70.
     ignore:
-      # The build plugins declare a peer range that stops at vite 4, and the
-      # layouts plugin stops at vite 5 even in its latest release. The security
-      # update that moved vite to 6 builds but was not exercised in the running
-      # app.
+      # vite is on 6. The build plugins declare a peer range that stops at
+      # vite 4, and the layouts plugin stops at vite 5 even in its latest
+      # release, so later majors wait until the plugins support them.
       - dependency-name: "vite"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@vitejs/plugin-vue"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@vitejs/plugin-vue-jsx"
         update-types: ["version-update:semver-major"]
-      # The next major needs the i18n companion packages and the pinned
-      # @intlify/shared to move together, and may change how locales load. The
-      # plugin is still 0.x, where a minor bump is a breaking one, so its
-      # minors are parked too.
-      - dependency-name: "vue-i18n"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@intlify/unplugin-vue-i18n"
-        update-types:
-          - "version-update:semver-major"
-          - "version-update:semver-minor"
       # TypeScript is pinned to 4.9. The type-checker's later majors require
       # TypeScript 5 or newer.
       - dependency-name: "typescript"

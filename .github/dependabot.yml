@@ -7,7 +7,9 @@ updates:
     schedule:
       interval: "weekly"
     # 2-day quarantine on new releases, as in the backend repository. No
-    # override for majors.
+    # override for majors. Dependabot does not manage the "resolutions" pins in
+    # package.json (protobufjs, axios, braces, @intlify/shared): move them by
+    # hand when an advisory covers them.
     cooldown:
       default-days: 2
     # Dependabot does not always assign a package to the first group that
@@ -76,10 +78,8 @@ updates:
     # Every entry names the task that removes it: #70.
     ignore:
       # The build plugins declare a peer range that stops at vite 4 (the layouts
-      # plugin stops at 5 even in its latest release), and the latest Vite
-      # plugin for Vue needs Node 20.19 or newer, which the repository does not
-      # pin. The security update that moved vite to 6 builds but was not
-      # exercised in the running app.
+      # plugin stops at 5 even in its latest release). The security update that
+      # moved vite to 6 builds but was not exercised in the running app.
       - dependency-name: "vite"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@vitejs/plugin-vue"
@@ -106,8 +106,8 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "daisyui"
         update-types: ["version-update:semver-major"]
-      # The types must follow the Node version used to build, which the
-      # repository does not pin, not the latest release.
+      # The types must follow the Node version of the production deploy
+      # workflow (22), not the latest release.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
 
@@ -117,12 +117,14 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 2
+    # Minor and patch only: the production deploy workflow holds AWS
+    # credentials, so a major bump of an action is reviewed on its own and
+    # arrives as a separate pull request.
     groups:
       actions:
         applies-to: version-updates
         patterns:
           - "*"
         update-types:
-          - "major"
           - "minor"
           - "patch"

@@ -62,7 +62,6 @@
     "vue3-perfect-scrollbar": "^1.6.1"
   },
   "devDependencies": {
-    "@osmonauts/telescope": "^0.88.2",
     "@types/marked": "^4.0.8",
     "@types/node": "^18.11.12",
     "@types/numeral": "^2.0.2",

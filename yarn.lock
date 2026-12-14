@@ -5312,7 +5312,7 @@ vue-demi@*, vue-demi@>=0.14.5:
   resolved "https://registry.yarnpkg.com/vue-demi/-/vue-demi-0.14.6.tgz#dc706582851dc1cdc17a0054f4fec2eb6df74c92"
   integrity sha512-8QA7wrYSHKaYgUxDA5ZC24w+eHm3sYCbp0EzcDwKqN3p6HqtTCGR/GVsPyZW92unff4UlcSh++lmqDWN3ZIq4w==
 
-vue-i18n@^11.4.24:
+vue-i18n@^11.4.26:
   version "11.4.27"
   resolved "https://registry.yarnpkg.com/vue-i18n/-/vue-i18n-11.4.27.tgz#dadaca7d522ac9aa2ca71b87c76b4cb7ad9552ac"
   integrity sha512-S/9wjfBvkYq6GbsIjM8Kmr7P5CT1Xw6jmS7cjAFeu/9KqVRECigvkIcV6BtaKUjaj8ocHIF5JVAO56xy+pFEFg==
